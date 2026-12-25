@@ -7,9 +7,10 @@ metadata:
 spec:
   containers:
   - name: liveness
-    image: k8s.gcr.io/liveness
+    image: opsdockerimage/e2e-test-images-agnhost:2.39
     args:
-    - /server
+    - netexec
+    - --http-port=8080
     livenessProbe:
       httpGet:
         path: /healthz
@@ -29,7 +30,7 @@ metadata:
 spec:
   containers:
   - name: liveness
-    image: k8s.gcr.io/busybox
+    image: busybox:latest
     args:
     - /bin/sh
     - -c
